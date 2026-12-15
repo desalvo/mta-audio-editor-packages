@@ -10,7 +10,7 @@ import subprocess
 import tarfile
 import tempfile
 import time
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
 from pathlib import Path
 
 SOURCE = "desalvo/mta-audio-editor"
@@ -136,7 +136,7 @@ def rpm_downloads(directory, channel, target):
     """Render the external Release assets referenced by the verified site bundle."""
     root = directory.parent
     index = root / "repodata" / "repomd.xml"
-    primary, = ET.parse(index).findall("./{*}data[@type='primary']")
+    primary, = ET.parse(index, forbid_dtd=True).findall("./{*}data[@type='primary']")
     href = primary.find("{*}location").attrib["href"]
     checksum = primary.find("{*}checksum")
     if not re.fullmatch(r"repodata/[a-f0-9]{64}-primary\.xml\.gz", href):
@@ -145,7 +145,7 @@ def rpm_downloads(directory, channel, target):
     if checksum.get("type") != "sha256" or sha256_file(path) != checksum.text:
         raise ValueError(f"Primary checksum mismatch for {target}")
     with gzip.open(path, "rb") as stream:
-        metadata = ET.parse(stream).getroot()
+        metadata = ET.parse(stream, forbid_dtd=True).getroot()
     base = f"https://github.com/{SOURCE}/releases/download/server-packages-{channel}/"
     downloads = {}
     for package in metadata.findall("{*}package"):

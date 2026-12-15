@@ -1,11 +1,18 @@
 """Pages must advertise exactly the external assets indexed by DNF."""
 import gzip
 import hashlib
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.assemble_pages import SOURCE, render_file_indexes
+
+spec = importlib.util.spec_from_file_location(
+    "pages_template", Path(__file__).resolve().parents[1] / "scripts/assemble_pages.py")
+assembler = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(assembler)
+SOURCE = assembler.SOURCE
+render_file_indexes = assembler.render_file_indexes
 
 
 class Listings(unittest.TestCase):
@@ -54,6 +61,13 @@ class Listings(unittest.TestCase):
     def test_missing_package_fails_closed(self):
         self.metadata("el9", count=2)
         with self.assertRaisesRegex(ValueError, "Incomplete RPM"):
+            render_file_indexes(self.root)
+
+    def test_reject_dtd(self):
+        parent, _ = self.metadata("el9")
+        index = parent / "repodata/repomd.xml"
+        index.write_text("<!DOCTYPE repomd>" + index.read_text())
+        with self.assertRaisesRegex(ValueError, "DTDForbidden"):
             render_file_indexes(self.root)
 
     def test_changed_primary_fails_closed(self):
