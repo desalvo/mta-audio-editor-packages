@@ -1,0 +1,14 @@
+[
+  {
+    "id": "MTAP-01",
+    "title": "Verify current signed indexes and assets against source release evidence before any publication.",
+    "status": "pending",
+    "evidence": []
+  },
+  {
+    "id": "MTAP-02",
+    "title": "Do not sign, deploy or publish as a side effect of protocol changes.",
+    "status": "pending",
+    "evidence": []
+  }
+]
