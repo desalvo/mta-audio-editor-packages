@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "repository": "desalvo/mta-audio-editor-packages",
+  "work_branch": "main",
+  "baseline_source_commit": "f659ad812e4c07f08370b13c9b466490518f3a56",
+  "status": "active",
+  "updated_at": "2026-12-18",
+  "last_agent": "ChatGPT",
+  "summary": "Signed package distribution repository; source and release policy remain in MTA Audio Editor.",
+  "progress_percent": null,
+  "progress_basis": "No product progress measured here.",
+  "ci_status": "Not re-run by protocol-only migration; inspect exact source and current run(s).",
+  "evidence": [
+    "https://github.com/desalvo/mta-audio-editor-packages/commit/f659ad812e4c07f08370b13c9b466490518f3a56"
+  ],
+  "detail_paths": [
+    "README_PATCH.md",
+    "manifests"
+  ],
+  "library_backup_filename": "MTA-Audio-Editor-Packages-HANDOFF-GitHub.md"
+}
